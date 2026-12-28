@@ -8,6 +8,7 @@
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search role, company or location" aria-label="Search">
       <select id="filter" aria-label="Filter by status"><option value="">All statuses</option></select>
+      <button type="button" id="download" class="primary">Download sheet</button>
     </div>
     <p id="empty" class="empty" hidden></p>
     <ul id="list"></ul>
@@ -22,5 +23,6 @@
   </dialog>
   <div id="toast" role="status"></div>
   <script type="module" src="dashboard.js"></script>
+  <script type="module" src="export.js"></script>
 </body>
 </html>
