@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Apply Pilot dashboard</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <main>
+    <h1>Apply Pilot</h1>
+    <section id="stats" class="stats" aria-label="Applications sent"></section>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search role, company or location" aria-label="Search">
+      <select id="filter" aria-label="Filter by status"><option value="">All statuses</option></select>
+    </div>
+    <p id="empty" class="empty" hidden></p>
+    <ul id="list"></ul>
+  </main>
+  <dialog id="dialog">
+    <form id="form" novalidate>
+      <h2>Edit application</h2>
+      <div class="fields" id="fields"></div>
+      <button type="submit" class="primary">Save changes</button>
+      <button type="button" id="cancel">Cancel</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
