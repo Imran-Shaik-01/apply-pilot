@@ -1,0 +1,39 @@
+/* Theme: cool daylight, with each card edged in its status colour. */
+:root {
+  --bg: #eef2f6; --surface: #fff; --text: #172b3f; --muted: #5a6b7d; --line: #cbd5df;
+  --accent: #1459b3; --applied: #1459b3; --interview: #a86500; --offer: #187a4b; --rejected: #b3343f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.popup { width: 380px; padding: 16px; }
+main { max-width: 960px; margin: auto; padding: 24px 16px; }
+h1 { margin: 0 0 16px; font-size: 22px; }
+h2 { margin: 0; font-size: 17px; }
+input, select, button { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.danger { color: var(--rejected); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+label { grid-column: 1 / -1; display: grid; gap: 3px; color: var(--muted); font-size: 12px; }
+label.half { grid-column: auto; }
+label input, label select { width: 100%; color: var(--text); font-size: 14px; }
+.popup form > button { width: 100%; margin-bottom: 8px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); background: var(--text); color: #fff; border-radius: 10px; padding: 8px; }
+.stats div { display: grid; padding: 8px 14px; }
+.stats b { font-size: 30px; font-variant-numeric: tabular-nums; }
+.toolbar { display: flex; gap: 8px; margin: 16px 0; }
+.toolbar input { flex: 1; min-width: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+.card { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; background: var(--surface); border-left: 6px solid var(--applied); border-radius: 4px; padding: 14px 16px; margin-bottom: 8px; overflow-wrap: anywhere; }
+.card.interview { border-color: var(--interview); }
+.card.offer { border-color: var(--offer); }
+.card.rejected { border-color: var(--rejected); }
+.details { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); margin: 4px 0; }
+a { color: var(--accent); }
+.actions { display: flex; align-items: center; gap: 6px; }
+.empty { text-align: center; color: var(--muted); padding: 40px 16px; }
+dialog { width: min(440px, 94vw); border: 1px solid var(--line); border-radius: 10px; color: var(--text); }
+dialog h2 { margin-bottom: 12px; }
+#toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--text); color: #fff; padding: 8px 16px; border-radius: 6px; opacity: 0; pointer-events: none; }
+#toast.show { opacity: 1; }
