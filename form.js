@@ -6,8 +6,8 @@ const FIELDS = [
   { name: 'company', label: 'Company name', required: true },
   { name: 'location', label: 'Location' },
   { name: 'url', label: 'Job portal or status link', type: 'url' },
-  { name: 'jobType', label: 'Job type', options: JOB_TYPES, half: true },
-  { name: 'jobMode', label: 'Job mode', options: JOB_MODES, half: true },
+  { name: 'jobType', label: 'Job type', options: ['', ...JOB_TYPES], half: true },
+  { name: 'jobMode', label: 'Job mode', options: ['', ...JOB_MODES], half: true },
   { name: 'salary', label: 'Salary', placeholder: '8-10 LPA or $100k', half: true },
   { name: 'status', label: 'Status', options: STATUSES, half: true },
   { name: 'dateApplied', label: 'Date applied', type: 'date', required: true },
@@ -21,7 +21,7 @@ export function renderFields(container) {
     const input = document.createElement(f.options ? 'select' : 'input');
     input.name = f.name;
     input.required = Boolean(f.required);
-    if (f.options) input.append(...f.options.map((o) => new Option(o)));
+    if (f.options) input.append(...f.options.map((o) => new Option(o || 'Not specified', o)));
     else input.type = f.type ?? 'text';
     if (f.placeholder) input.placeholder = f.placeholder;
     label.append(input);

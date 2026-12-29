@@ -3,11 +3,19 @@
 <head><meta charset="utf-8"><title>Apply Pilot</title><link rel="stylesheet" href="styles.css"></head>
 <body class="popup">
   <h1>Apply Pilot</h1>
+  <p id="status" class="status" role="status" hidden></p>
   <form id="form" novalidate>
+    <button type="button" id="fill" class="wide">✨ Auto-fill from this page</button>
     <div class="fields" id="fields"></div>
     <button type="submit" class="primary">Save application</button>
     <button type="button" id="open">Open dashboard</button>
   </form>
+  <details id="settings">
+    <summary>Auto-fill settings</summary>
+    <label class="check"><input type="checkbox" id="enabled"> Fill the form automatically when I apply</label>
+    <label>Gemini API key <input type="password" id="key" autocomplete="off" spellcheck="false"></label>
+    <p class="note">The key is stored only in this browser. Job page text is sent to Google Gemini to read the details.</p>
+  </details>
   <div id="toast" role="status"></div>
   <script type="module" src="popup.js"></script>
 </body>

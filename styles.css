@@ -37,3 +37,9 @@ dialog { width: min(440px, 94vw); border: 1px solid var(--line); border-radius: 
 dialog h2 { margin-bottom: 12px; }
 #toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--text); color: #fff; padding: 8px 16px; border-radius: 6px; opacity: 0; pointer-events: none; }
 #toast.show { opacity: 1; }
+.status { margin: 0 0 12px; padding: 8px 10px; border-radius: 6px; background: var(--surface); border-left: 4px solid var(--accent); }
+.status.error { border-color: var(--rejected); }
+#settings summary { cursor: pointer; margin: 4px 0 8px; }
+label.check { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+label.check input { width: auto; }
+.note { color: var(--muted); font-size: 12px; }
